@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata: 
+  labels: 
+    app.kubernetes.io/instance: 9foo-bar
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: 9foo-bar 
+  name: 9foo-bar
+spec:
+  ports:
+  - port: 8081 
+    targetPort: 8081 
+  selector:
+    app.kubernetes.io/instance: 9foo-bar 

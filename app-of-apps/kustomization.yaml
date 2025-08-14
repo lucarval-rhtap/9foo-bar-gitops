@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+commonLabels:         
+  tssc/gitops: 9foo-bar 
+  janus-idp.io/tekton: 9foo-bar
+  backstage.io/kubernetes-id: 9foo-bar
+  backstage.io/kubernetes-namespace: tssc-app 
+  app.kubernetes.io/part-of: 9foo-bar
+resources:
+  - ci-tekton.yaml
+  - application-dev.yaml
+  - application-stage.yaml
+  - application-prod.yaml

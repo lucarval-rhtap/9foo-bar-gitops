@@ -1,0 +1,18 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata: 
+  labels: 
+    app.kubernetes.io/instance: 9foo-bar
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: 9foo-bar 
+  name: 9foo-bar
+spec:
+  port:
+    targetPort: 8081 
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: edge
+  to:
+    kind: Service
+    name: 9foo-bar
+    weight: 100 
